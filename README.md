@@ -64,6 +64,5 @@ A responsive, dark-themed **Project Manager & Developer Showcase** built with **
 
 | Role | Email | Password | Security Answer |
 | --- | --- | --- | --- |
-| **ADMIN** | `admin@vaultforge.dev` | `AdminPassword123!` | `typescript` |
 | **USER** | `liam@vaultforge.dev` | `Password123!` | `seattle` |
 | **USER** | `maya@vaultforge.dev` | `Password123!` | `milo` |
