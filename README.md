@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VaultForge — Next.js Project Manager (JavaScript + MongoDB/Mongoose)
 
-## Getting Started
+A responsive, dark-themed **Project Manager & Developer Showcase** built with **Next.js 16 (App Router, JavaScript/JSX)**, **Server Actions**, **MongoDB with Mongoose**, **Better Auth (JWT + Username + Google OAuth)**, **Cloudinary**, and a modern green-blue **glassmorphism** theme.
 
-First, run the development server:
+## Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Framework**: Next.js 16 (App Router, Server Actions, pure JavaScript/JSX)
+- **Database**: MongoDB with **Mongoose** (`src/lib/mongodb.js`, `src/models/`)
+- **Auth**: Better Auth (`better-auth/adapters/mongodb`) with JWT (EdDSA/Ed25519), password hashing (`scrypt`), username plugin, Google OAuth, and security-question password recovery
+- **Media Uploads**: Cloudinary (`src/lib/cloudinary.js`, `src/actions/upload.js`)
+- **Validation**: Zod
+- **Styling**: Tailwind CSS v4 with custom dark green-blue glassmorphism surfaces
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Mongoose Models (`src/models/`)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `Project.js` — `title`, `thumbnail`, `snapshots` (array, max 3), `description`, `skills` (array), `developedBy`, `postById`, `liveLink`, `repoLink`, `rating` (0–5 average), `ratingCount`, `isPrivate` (boolean), timestamps
+- `ProjectRating.js` — per-user 1–5 rating (`projectId`, `userId`, `value`, unique compound index)
+- `User.js`, `Account.js`, `Session.js` — Mongoose models mapped directly to Better Auth's MongoDB collections (`user`, `account`, `session`) with `strict: false` so Better Auth manages internal fields cleanly without schema conflicts.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Features
 
-## Learn More
+- **Public Feed (`/`)** — shows only `isPrivate: false` projects with title search, skill pills, sort (`Newest` / `Top Rated`), and colorized ratings (**Green** 4.0–5.0, **Yellow** 2.5–3.9, **Orange** 1.0–2.4).
+- **Project Detail (`/projects/[id]`)** — cover banner, full description, skill tiles, 3-snapshot lightbox gallery, live & GitHub buttons, interactive 1–5 star rating, and owner/admin controls.
+- **User Vault (`/my-projects`, `/projects/new`, `/projects/[id]/edit`)** — create/update/delete only your own projects, toggle `isPrivate` (private projects appear only on `/my-projects` and `/admin`), configure security question, and copy signed JWT token.
+- **Admin Dashboard (`/admin`)** — stats, delete or toggle `isPrivate` on any user's project, and delete any user (cascades their projects, ratings, accounts, and sessions; protects self).
+- **Auth (`/login`, `/register`, `/forgot-password`)** — username + email + password registration with security question, email/password login, Google OAuth, security-question forgot password (no OTP), and logout.
 
-To learn more about Next.js, take a look at the following resources:
+## Quick Start
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. **Configure `.env`** (see `.env.example`):
+   ```env
+   MONGODB_URI="mongodb://127.0.0.1:27017/vaultforge"
 
-## Deploy on Vercel
+   BETTER_AUTH_SECRET="your-random-secret-key"
+   BETTER_AUTH_URL="http://localhost:3000"
+   NEXT_PUBLIC_BETTER_AUTH_URL="http://localhost:3000"
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   # Optional: Google OAuth
+   GOOGLE_CLIENT_ID=""
+   GOOGLE_CLIENT_SECRET=""
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   # Optional: Cloudinary photo uploads
+   CLOUDINARY_CLOUD_NAME=""
+   CLOUDINARY_API_KEY=""
+   CLOUDINARY_API_SECRET=""
+   ```
+
+3. **Seed MongoDB** (make sure MongoDB is running locally or use a MongoDB Atlas URI):
+   ```bash
+   node scripts/seed.mjs
+   ```
+
+4. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
+
+## Seeded Demo Accounts
+
+| Role | Email | Password | Security Answer |
+| --- | --- | --- | --- |
+| **ADMIN** | `admin@vaultforge.dev` | `AdminPassword123!` | `typescript` |
+| **USER** | `liam@vaultforge.dev` | `Password123!` | `seattle` |
+| **USER** | `maya@vaultforge.dev` | `Password123!` | `milo` |
