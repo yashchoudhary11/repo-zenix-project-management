@@ -1,4 +1,4 @@
-# VaultForge — Next.js Project Manager (JavaScript + MongoDB/Mongoose)
+# RepoZenix — Next.js Project Manager (JavaScript + MongoDB/Mongoose)
 
 A responsive, dark-themed **Project Manager & Developer Showcase** built with **Next.js 16 (App Router, JavaScript/JSX)**, **Server Actions**, **MongoDB with Mongoose**, **Better Auth (JWT + Username + Google OAuth)**, **Cloudinary**, and a modern green-blue **glassmorphism** theme.
 
@@ -34,7 +34,7 @@ A responsive, dark-themed **Project Manager & Developer Showcase** built with **
 
 2. **Configure `.env`** (see `.env.example`):
    ```env
-   MONGODB_URI="mongodb://127.0.0.1:27017/vaultforge"
+   MONGODB_URI="mongodb://127.0.0.1:27017/RepoZenix"
 
    BETTER_AUTH_SECRET="your-random-secret-key"
    BETTER_AUTH_URL="http://localhost:3000"
@@ -50,19 +50,10 @@ A responsive, dark-themed **Project Manager & Developer Showcase** built with **
    CLOUDINARY_API_SECRET=""
    ```
 
-3. **Seed MongoDB** (make sure MongoDB is running locally or use a MongoDB Atlas URI):
-   ```bash
-   node scripts/seed.mjs
-   ```
 
-4. **Run the development server**:
+3. **Run the development server**:
    ```bash
    npm run dev
    ```
 
-## Seeded Demo Accounts
 
-| Role | Email | Password | Security Answer |
-| --- | --- | --- | --- |
-| **USER** | `liam@vaultforge.dev` | `Password123!` | `seattle` |
-| **USER** | `maya@vaultforge.dev` | `Password123!` | `milo` |
